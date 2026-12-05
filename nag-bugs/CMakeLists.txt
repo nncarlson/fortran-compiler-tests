@@ -5,6 +5,7 @@ include(testing)
 
 project(nag-bug Fortran)
 
+add_compiler_test(SOURCES nag-20261205.f90 RUN_ONLY COMPILE_FLAGS "-O3")
 add_compiler_test(SOURCES nag-20260521.f90 COMPILE_ONLY)
 add_compiler_test(SOURCES nag-20260110.f90 COMPILE_ONLY)
 add_compiler_test(SOURCES nag-20250124.f90 COMPILE_ONLY LABELS SR111801)
