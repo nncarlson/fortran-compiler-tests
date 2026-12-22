@@ -1,6 +1,7 @@
 ! Deallocating the enclosing object should free the allocatable component
 ! of each array element. Flang 22.1.5 and 23.1.7 leak the second and third
 ! allocations (128 and 192 bytes with default four-byte integers).
+! Possible fix in https://github.com/llvm/llvm-project/pull/224345
 !   flang -g flang-20261222b.f90
 !   valgrind --leak-check=full ./a.out
 program array_of_groups
