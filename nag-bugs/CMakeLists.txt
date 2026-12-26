@@ -5,6 +5,17 @@ include(testing)
 
 project(nag-bug Fortran)
 
+# The program exits normally even when the runtime reads uninitialized data.
+find_program(VALGRIND_EXECUTABLE valgrind)
+if(VALGRIND_EXECUTABLE)
+  add_executable(nag-20261226 nag-20261226.f90)
+  set_source_files_properties(nag-20261226.f90 PROPERTIES COMPILE_FLAGS "-C=calls")
+  add_test(NAME nag-20261226-run COMMAND "${VALGRIND_EXECUTABLE}"
+      --track-origins=yes --error-exitcode=1 $<TARGET_FILE:nag-20261226>)
+  set_tests_properties(nag-20261226-run PROPERTIES LABELS "${PROJECT_NAME}")
+endif()
+
+add_compiler_test(SOURCES nag-20261225.f90 RUN_ONLY)
 add_compiler_test(SOURCES nag-20261205.f90 RUN_ONLY COMPILE_FLAGS "-O3")
 add_compiler_test(SOURCES nag-20260521.f90 COMPILE_ONLY)
 add_compiler_test(SOURCES nag-20260110.f90 COMPILE_ONLY)
