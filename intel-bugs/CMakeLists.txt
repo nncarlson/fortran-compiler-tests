@@ -5,6 +5,15 @@ include(testing)
 
 project(intel-bugs Fortran)
 
+# The program exits normally even when the runtime reads uninitialized data.
+find_program(VALGRIND_EXECUTABLE valgrind)
+if(VALGRIND_EXECUTABLE)
+  add_executable(intel-20261226 intel-20261226.f90)
+  add_test(NAME intel-20261226-run COMMAND "${VALGRIND_EXECUTABLE}"
+      --track-origins=yes --error-exitcode=1 $<TARGET_FILE:intel-20261226>)
+  set_tests_properties(intel-20261226-run PROPERTIES LABELS "${PROJECT_NAME}")
+endif()
+
 add_compiler_test(SOURCES intel-20261219.f90 RUN_ONLY)
 add_compiler_test(SOURCES intel-20250918.f90 COMPILE_ONLY)
 add_compiler_test(SOURCES intel-20250806.f90 COMPILE_ONLY)
