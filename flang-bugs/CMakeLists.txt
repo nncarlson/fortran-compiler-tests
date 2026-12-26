@@ -13,7 +13,7 @@ add_compiler_test(NAME flang-20250504 SOURCES mpi_bcast.f90 flang-20250504.F90  
 # These programs exit normally even when the compiler leaks memory.
 find_program(VALGRIND_EXECUTABLE valgrind)
 if(VALGRIND_EXECUTABLE)
-  foreach(test IN ITEMS flang-20261222a flang-20261222b)
+  foreach(test IN ITEMS flang-20261222a flang-20261222b flang-20261226)
     add_executable(${test} ${test}.f90)
     add_test(NAME ${test}-run COMMAND "${VALGRIND_EXECUTABLE}"
         --leak-check=full --errors-for-leak-kinds=definite --error-exitcode=1
