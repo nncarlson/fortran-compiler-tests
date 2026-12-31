@@ -7,6 +7,9 @@ project(gfortran-bug Fortran)
 
 # New shmem coarray implementation
 if(CMAKE_Fortran_COMPILER_VERSION VERSION_GREATER "16.0")
+  add_compiler_test(SOURCES gfortran-20261231.f90 RUN_ONLY COMPILE_FLAGS "-fcoarray=lib" LABELS PR130242)
+  target_link_libraries(gfortran-20261231 PRIVATE caf_shmem)
+  set_tests_properties(gfortran-20261231-run PROPERTIES ENVIRONMENT "GFORTRAN_NUM_IMAGES=2" TIMEOUT 2)
   add_compiler_test(SOURCES gfortran-20260429.f90 COMPILE_FLAGS "-fcoarray=lib" LINK_FLAGS "-lcaf_shmem" LABELS PR125113)
 endif()
 
